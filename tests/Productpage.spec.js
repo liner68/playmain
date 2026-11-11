@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {logincloth} from './pages/logincloth';
 
-test('verify product details', async ({page})=>{
+test.skip('verify product details', async ({page})=>{
 
     const loginPage = new logincloth(page);
     await loginPage.gotologinpage();

@@ -1,0 +1,2 @@
+total columns 6
+total rows 7

@@ -1,0 +1,3 @@
+﻿100644 b643ba094dcd7376d8d79c13e6c52df8bab3e334 0	tests/homecloth.spec.js
+100644 4fa3a10ac2b8fc70efc34df58d6c0bf63d2b6835 0	tests/pages/logincloth.js
+100644 b5970174a71fef3882ea9b524ac512ce3fba9581 0	tests/signupcloth.spec.js

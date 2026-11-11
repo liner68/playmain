@@ -1,0 +1,186 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Productpage.spec.js >> search and verify cart after login
+- Location: tests\Productpage.spec.js:242:5
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e5]:
+      - link "Website for automation practice" [ref=e8] [cursor=pointer]:
+        - /url: /
+        - img "Website for automation practice" [ref=e9]
+      - list [ref=e12]:
+        - listitem [ref=e13]:
+          - link " Home" [ref=e14] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e15]: 
+            - text: Home
+        - listitem [ref=e16]:
+          - link " Products" [ref=e17] [cursor=pointer]:
+            - /url: /products
+            - generic [ref=e18]: 
+            - text: Products
+        - listitem [ref=e19]:
+          - link " Cart" [ref=e20] [cursor=pointer]:
+            - /url: /view_cart
+            - generic [ref=e21]: 
+            - text: Cart
+        - listitem [ref=e22]:
+          - link " Logout" [ref=e23] [cursor=pointer]:
+            - /url: /logout
+            - generic [ref=e24]: 
+            - text: Logout
+        - listitem [ref=e25]:
+          - link " Delete Account" [ref=e26] [cursor=pointer]:
+            - /url: /delete_account
+            - generic [ref=e27]: 
+            - text: Delete Account
+        - listitem [ref=e28]:
+          - link " Test Cases" [ref=e29] [cursor=pointer]:
+            - /url: /test_cases
+            - generic [ref=e30]: 
+            - text: Test Cases
+        - listitem [ref=e31]:
+          - link " API Testing" [ref=e32] [cursor=pointer]:
+            - /url: /api_list
+            - generic [ref=e33]: 
+            - text: API Testing
+        - listitem [ref=e34]:
+          - link " Video Tutorials" [ref=e35] [cursor=pointer]:
+            - /url: https://www.youtube.com/c/AutomationExercise
+            - generic [ref=e36]: 
+            - text: Video Tutorials
+        - listitem [ref=e37]:
+          - link " Contact us" [ref=e38] [cursor=pointer]:
+            - /url: /contact_us
+            - generic [ref=e39]: 
+            - text: Contact us
+        - listitem [ref=e40]:
+          - generic [ref=e41]:
+            - generic [ref=e42]: 
+            - text: Logged in as babu
+  - generic [ref=e44]:
+    - list [ref=e46]:
+      - listitem [ref=e47]:
+        - link "Home" [ref=e48] [cursor=pointer]:
+          - /url: /
+      - listitem [ref=e49]: Shopping Cart
+    - generic [ref=e54] [cursor=pointer]: Proceed To Checkout
+    - table [ref=e56]:
+      - rowgroup [ref=e57]:
+        - row "Item Description Price Quantity Total" [ref=e58]:
+          - cell "Item" [ref=e59]
+          - cell "Description" [ref=e60]
+          - cell "Price" [ref=e61]
+          - cell "Quantity" [ref=e62]
+          - cell "Total" [ref=e63]
+          - cell [ref=e64]
+      - rowgroup [ref=e65]:
+        - row "Product Image Sleeveless Dress Women > Dress Rs. 1000 1 Rs. 1000 " [ref=e66]:
+          - cell "Product Image" [ref=e67]:
+            - link "Product Image" [ref=e68] [cursor=pointer]:
+              - /url: ""
+              - img "Product Image" [ref=e69]
+          - cell "Sleeveless Dress Women > Dress" [ref=e70]:
+            - heading "Sleeveless Dress" [level=4] [ref=e71]:
+              - link "Sleeveless Dress" [ref=e72] [cursor=pointer]:
+                - /url: /product_details/3
+            - paragraph [ref=e73]:
+              - text: Women >
+              - link "Dress" [ref=e74] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e75]
+                - text: Dress
+          - cell "Rs. 1000" [ref=e77]:
+            - paragraph [ref=e78]: Rs. 1000
+          - cell "1" [ref=e79]:
+            - button "1" [ref=e80] [cursor=pointer]
+          - cell "Rs. 1000" [ref=e81]:
+            - paragraph [ref=e82]: Rs. 1000
+          - cell "" [ref=e83]:
+            - generic [ref=e85] [cursor=pointer]: 
+        - row "Product Image Stylish Dress Women > Dress Rs. 1500 2 Rs. 3000 " [ref=e86]:
+          - cell "Product Image" [ref=e87]:
+            - link "Product Image" [ref=e88] [cursor=pointer]:
+              - /url: ""
+              - img "Product Image" [ref=e89]
+          - cell "Stylish Dress Women > Dress" [ref=e90]:
+            - heading "Stylish Dress" [level=4] [ref=e91]:
+              - link "Stylish Dress" [ref=e92] [cursor=pointer]:
+                - /url: /product_details/4
+            - paragraph [ref=e93]: Women > Dress
+          - cell "Rs. 1500" [ref=e94]:
+            - paragraph [ref=e95]: Rs. 1500
+          - cell "2" [ref=e96]:
+            - button "2" [ref=e97] [cursor=pointer]
+          - cell "Rs. 3000" [ref=e98]:
+            - paragraph [ref=e99]: Rs. 3000
+          - cell "" [ref=e100]:
+            - generic [ref=e102] [cursor=pointer]: 
+        - row "Product Image Sleeves Top and Short - Blue & Pink Kids > Dress Rs. 478 2 Rs. 956 " [ref=e103]:
+          - cell "Product Image" [ref=e104]:
+            - link "Product Image" [ref=e105] [cursor=pointer]:
+              - /url: ""
+              - img "Product Image" [ref=e106]
+          - cell "Sleeves Top and Short - Blue & Pink Kids > Dress" [ref=e107]:
+            - heading "Sleeves Top and Short - Blue & Pink" [level=4] [ref=e108]:
+              - link "Sleeves Top and Short - Blue & Pink" [ref=e109] [cursor=pointer]:
+                - /url: /product_details/16
+            - paragraph [ref=e110]: Kids > Dress
+          - cell "Rs. 478" [ref=e111]:
+            - paragraph [ref=e112]: Rs. 478
+          - cell "2" [ref=e113]:
+            - button "2" [ref=e114] [cursor=pointer]
+          - cell "Rs. 956" [ref=e115]:
+            - paragraph [ref=e116]: Rs. 956
+          - cell "" [ref=e117]:
+            - generic [ref=e119] [cursor=pointer]: 
+        - row "Product Image Winter Top Women > Tops Rs. 600 1 Rs. 600 " [ref=e120]:
+          - cell "Product Image" [ref=e121]:
+            - link "Product Image" [ref=e122] [cursor=pointer]:
+              - /url: ""
+              - img "Product Image" [ref=e123]
+          - cell "Winter Top Women > Tops" [ref=e124]:
+            - heading "Winter Top" [level=4] [ref=e125]:
+              - link "Winter Top" [ref=e126] [cursor=pointer]:
+                - /url: /product_details/5
+            - paragraph [ref=e127]: Women > Tops
+          - cell "Rs. 600" [ref=e128]:
+            - paragraph [ref=e129]: Rs. 600
+          - cell "1" [ref=e130]:
+            - button "1" [ref=e131] [cursor=pointer]
+          - cell "Rs. 600" [ref=e132]:
+            - paragraph [ref=e133]: Rs. 600
+          - cell "" [ref=e134]:
+            - generic [ref=e136] [cursor=pointer]: 
+  - insertion [ref=e138]:
+    - iframe [ref=e140]:
+      
+  - contentinfo [ref=e141]:
+    - generic [ref=e146]:
+      - heading "Subscription" [level=2] [ref=e147]
+      - generic [ref=e148]:
+        - textbox "Your email address" [ref=e149]
+        - button "" [ref=e150] [cursor=pointer]:
+          - generic [ref=e151]: 
+        - paragraph [ref=e152]:
+          - text: Get the most recent updates from
+          - text: our site and be updated your self...
+    - paragraph [ref=e156]: Copyright © 2021 All rights reserved
+  - text: 
+```

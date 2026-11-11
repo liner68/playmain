@@ -1,0 +1,11 @@
+brands [
+  'Polo',
+  'H&M',
+  'Madame',
+  'Mast & Harbour',
+  'Babyhug',
+  'Allen Solly Junior',
+  'Kookie Kids',
+  'Biba'
+]
+count of brands 8

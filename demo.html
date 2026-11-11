@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Basics Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h2 { color: #333; }
+        .output { background: #f4f4f4; padding: 10px; margin: 10px 0; border-left: 4px solid #007acc; }
+        pre { white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Basics Concepts</h1>
+    <div id="output"></div>
+
+    <script>
+        // Function to append output to the page
+        function appendOutput(text) {
+            document.getElementById('output').innerHTML += '<div class="output"><pre>' + text + '</pre></div>';
+        }
+
+        // 1. Variables: var, let, const
+        appendOutput('1. Variables:\nvar x = 10; // var (function-scoped)\nlet y = 20; // let (block-scoped)\nconst z = 30; // const (block-scoped, cannot be reassigned)\n\nx = 15; // OK\ny = 25; // OK\n// z = 35; // Error: Assignment to constant variable\n\nValues: x=' + x + ', y=' + y + ', z=' + z);
+
+        // 2. Data Types
+        appendOutput('2. Data Types:\nPrimitive: string, number, boolean, undefined, null, symbol, bigint\nObjects: array, object, function\n\nExamples:\nlet str = "Hello"; // string\nlet num = 42; // number\nlet bool = true; // boolean\nlet undef; // undefined\nlet nul = null; // null\nlet arr = [1, 2, 3]; // array (object)\nlet obj = {name: "John"}; // object\n\nTypes: str=' + typeof str + ', num=' + typeof num + ', bool=' + typeof bool + ', undef=' + typeof undef + ', nul=' + typeof nul + ', arr=' + typeof arr + ', obj=' + typeof obj);
+
+        // 3. Operators
+        appendOutput('3. Operators:\nArithmetic: +, -, *, /, %, **\nComparison: ==, ===, !=, !==, <, >, <=, >=\nLogical: &&, ||, !\n\nExamples:\n5 + 3 = ' + (5 + 3) + '\n5 === "5" is ' + (5 === "5") + '\ntrue && false is ' + (true && false) + '\n!true is ' + (!true));
+
+        // 4. Control Structures
+        appendOutput('4. Control Structures:\n\nIf-else:\nlet age = 18;\nif (age >= 18) {\n    result = "Adult";\n} else {\n    result = "Minor";\n}\nResult: ' + (age >= 18 ? "Adult" : "Minor") + '\n\nSwitch:\nlet day = 1;\nswitch(day) {\n    case 1: dayName = "Monday"; break;\n    default: dayName = "Other";\n}\nResult: ' + (day === 1 ? "Monday" : "Other") + '\n\nLoops:\nFor loop: ' + (function() {
+            let sum = 0;
+            for (let i = 1; i <= 5; i++) {
+                sum += i;
+            }
+            return sum;
+        })() + '\n\nWhile loop: ' + (function() {
+            let i = 1, product = 1;
+            while (i <= 3) {
+                product *= i;
+                i++;
+            }
+            return product;
+        })() + '\n\nDo-while: Similar to while but executes at least once.');
+
+        // 5. Functions
+        appendOutput('5. Functions:\n\nFunction Declaration:\nfunction greet(name) {\n    return "Hello, " + name;\n}\nResult: ' + greet("World") + '\n\nFunction Expression:\nconst square = function(x) {\n    return x * x;\n};\nResult: square(4) = ' + (function(x) { return x * x; })(4) + '\n\nArrow Function:\nconst add = (a, b) => a + b;\nResult: add(3, 4) = ' + ((a, b) => a + b)(3, 4));
+
+        // 6. Arrays
+        appendOutput('6. Arrays:\nlet fruits = ["apple", "banana", "cherry"];\nfruits.push("date");\nfruits[1] = "blueberry";\nLength: ' + ["apple", "banana", "cherry"].length + '\nAfter push and modify: ' + JSON.stringify((function() {
+            let fruits = ["apple", "banana", "cherry"];
+            fruits.push("date");
+            fruits[1] = "blueberry";
+            return fruits;
+        })()));
+
+        // 7. Objects
+        appendOutput('7. Objects:\nlet person = {\n    name: "Alice",\n    age: 25,\n    greet: function() { return "Hi, I\'m " + this.name; }\n};\n\nAccess: person.name = ' + (function() {
+            let person = { name: "Alice", age: 25 };
+            return person.name;
+        })() + '\nMethod: ' + (function() {
+            let person = { name: "Alice", greet: function() { return "Hi, I'm " + this.name; } };
+            return person.greet();
+        })());
+
+        // 8. DOM Manipulation
+        appendOutput('8. DOM Manipulation:\nSee the page title and body changes.\nOriginal title: ' + document.title + '\nChanging title...');
+        document.title = "JS Basics - Updated";
+
+        // 9. Events
+        appendOutput('9. Events:\nClick the button below to see an event in action.');
+        let button = document.createElement('button');
+        button.textContent = 'Click me!';
+        button.onclick = function() {
+            alert('Button clicked!');
+        };
+        document.body.appendChild(button);
+
+        // 10. Error Handling
+        appendOutput('10. Error Handling:\ntry {\n    throw new Error("Test error");\n} catch (e) {\n    result = "Caught: " + e.message;\n}\nResult: ' + (function() {
+            try {
+                throw new Error("Test error");
+            } catch (e) {
+                return "Caught: " + e.message;
+            }
+        })());
+
+        // 11. Asynchronous Programming
+        appendOutput('11. Asynchronous Programming:\nsetTimeout example - check console in 2 seconds.');
+        setTimeout(function() {
+            console.log('Async message after 2 seconds');
+        }, 2000);
+
+        // 12. ES6 Features
+        appendOutput('12. ES6 Features:\n\nTemplate Literals:\nlet name = "Bob";\n`Hello, ${name}!` = ' + `Hello, ${"Bob"}!` + '\n\nDestructuring:\nlet [a, b] = [1, 2];\nResult: a=' + (function() { let [a, b] = [1, 2]; return a; })() + ', b=' + (function() { let [a, b] = [1, 2]; return b; })() + '\n\nSpread Operator:\nlet arr1 = [1, 2];\nlet arr2 = [...arr1, 3, 4];\nResult: ' + JSON.stringify((function() { let arr1 = [1, 2]; return [...arr1, 3, 4]; })()));
+
+        appendOutput('JavaScript Basics Demo Complete!');
+    </script>
+</body>
+</html>

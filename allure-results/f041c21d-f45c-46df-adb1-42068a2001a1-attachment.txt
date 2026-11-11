@@ -1,0 +1,7 @@
+{
+  name: 'abhishek',
+  phone: '994567343',
+  location: 'Bangalore',
+  courses: [ 'Java', 'Selenium' ],
+  id: 'QpRNA6vENac'
+}

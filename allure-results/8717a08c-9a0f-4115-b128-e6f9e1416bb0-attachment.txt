@@ -1,0 +1,7 @@
+{
+  name: 'dcff',
+  phone: '999967343',
+  location: 'Bangalore',
+  courses: [ 'Java', 'Selenium' ],
+  id: 'JB68A_clkaU'
+}
