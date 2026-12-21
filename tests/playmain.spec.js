@@ -1,7 +1,10 @@
 import { test,expect } from '@playwright/test' 
 import path from 'node:path'
+import positivedata from '../tests/positivedata.json'
+import dotenv from 'dotenv'
 
 test("basic form", async({page})=>{
+    
 
     await page.goto("https://www.sreenidhirajakrishnan.com/practice?fbclid=PAT01DUAVJIWtleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp7KAZfabzOWLi96ZFkmRw5lg6fv_gYD0cX_uKErD3z_BEKjfNLUVaad_HwqA_aem_GZu5Z8gyiObWr5vGpJmdQg#section-1")
     //start parc button
@@ -59,11 +62,10 @@ test("button", async({page})=>{
     //start 3 sec btn
     await page.locator("//button[@id='start-delay-btn']").click()
     //enable after 3 sec
-    await expect(page.locator("//button[@id='delayed-enable-btn']")).toBeVisible()
-    // now enabled vis
-    await expect(page.locator("//*[text()='Now Enabled']")).toBeVisible()
+    const delayedEnableButton = page.locator("#delayed-enable-btn")
+    await expect(delayedEnableButton).toHaveText("Now Enabled")
     //click on now
-    await page.locator("//*[text()='Now Enabled']").click()
+    await delayedEnableButton.click()
     //org lable
     await page.locator("//button[@id='relabel-btn']").click()
     //org lable to clicked lable
@@ -216,7 +218,10 @@ test("modals", async ({page})=>{
     //expect
     await expect(page.locator("//h3[normalize-space()='Practice Modal']")).toBeVisible()
     //click on close button
+    await page.waitForTimeout(5000)
     await page.click("//button[@id='modal-close-btn']")
+    //expect open module button to be visible
+    await expect(page.locator("//button[@id='open-modal-btn']")).toBeVisible()
     //click on open module button again
     await page.click("//button[@id='open-modal-btn']")
     //click cross button
@@ -329,15 +334,30 @@ test("tab switch", async ({ page }) => {
 
 });
 
-test("auth simulator1,valid id and pass", async({page})=>{
+test("auth simulator1,valid id and pass using Json", async({page})=>{
 
     await page.goto("https://www.sreenidhirajakrishnan.com/practice?fbclid=PAT01DUAVJIWtleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp7KAZfabzOWLi96ZFkmRw5lg6fv_gYD0cX_uKErD3z_BEKjfNLUVaad_HwqA_aem_GZu5Z8gyiObWr5vGpJmdQg#section-1");
     //sec 21
     await page.locator("//span[normalize-space()='Authentication Simulation']").click()
     //uname
-    await page.getByPlaceholder("Username").fill("admin")
+    await page.getByPlaceholder("Username").fill(positivedata.Username)
     //pass
-    await page.getByTestId("auth-password").fill("admin123")
+    await page.getByTestId("auth-password").fill(positivedata.Password)
+    //login
+    await page.getByRole("button",{name : "Login"}).click()
+    //
+    await expect(page.locator("//p[normalize-space()='Dashboard: login successful']")).toBeVisible()
+})
+
+test("auth simulator,valid id and pass using .env", async({page})=>{
+
+    await page.goto(process.env.Base_URL);
+    //sec 21
+    await page.locator("//span[normalize-space()='Authentication Simulation']").click()
+    //uname
+    await page.getByPlaceholder("Username").fill(process.env.Username)
+    //pass
+    await page.getByTestId("auth-password").fill(process.env.Password)
     //login
     await page.getByRole("button",{name : "Login"}).click()
     //
@@ -399,7 +419,7 @@ test("stale", async({page})=>{
     var stl = 10;
     const rbutton = page.locator("//button[@id='stale-refresh-btn']")
     for(let i=0;i<stl;i++){
-        rbutton.click()
+        await rbutton.click()
     }
     await expect(page.locator("//p[@id='stale-target']")).toHaveText("Stale target instance #10")
 })
