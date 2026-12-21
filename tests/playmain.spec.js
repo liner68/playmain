@@ -262,6 +262,7 @@ test("drag and drop",async({page})=>{
     const source = page.locator("//div[@id='drag-source']")
     const des= page.locator("//div[@id='drop-zone']")
     await source.dragTo(des)
+    //drag and drop
 })
 
 test("hover and tool tip", async({page})=>{
