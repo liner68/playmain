@@ -38,7 +38,7 @@ jobs:
         with:
           name: playwright-test-results
           path: test-results
-          if-no-files-found: warn
+          if-no-files-found: ignore
           retention-days: 7
 
       - name: Upload Allure results
