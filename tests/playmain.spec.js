@@ -348,7 +348,7 @@ test("auth simulator1,valid id and pass using Json", async({page})=>{
     await expect(page.locator("//p[normalize-space()='Dashboard: login successful']")).toBeVisible()
 })
 
-test.only("auth simulator,valid id and pass using .env", async({page})=>{
+test("auth simulator,valid id and pass using .env", async({page})=>{
 
     await page.goto(process.env.Base_URL);
     //sec 21
