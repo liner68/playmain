@@ -218,6 +218,7 @@ test("modals", async ({page})=>{
     //expect
     await expect(page.locator("//h3[normalize-space()='Practice Modal']")).toBeVisible()
     //click on close button
+    await page.waitForTimeout(5000)
     await page.click("//button[@id='modal-close-btn']")
     //expect open module button to be visible
     await expect(page.locator("//button[@id='open-modal-btn']")).toBeVisible()
