@@ -56,6 +56,9 @@ jobs:
         if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         shell: bash
         run: |
+          rm -rf reports
+          git fetch origin main
+          git reset --hard origin/main
           mkdir -p reports
           rm -rf reports/playwright-report reports/test-results reports/allure-results
 
@@ -77,7 +80,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add reports
 
           if git diff --cached --quiet; then
