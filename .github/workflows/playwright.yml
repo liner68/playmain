@@ -8,6 +8,8 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: write
 
     steps:
       - uses: actions/checkout@v4
@@ -49,3 +51,39 @@ jobs:
           path: allure-results
           if-no-files-found: warn
           retention-days: 7
+
+      - name: Prepare reports for repository
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        shell: bash
+        run: |
+          mkdir -p reports
+          rm -rf reports/playwright-report reports/test-results reports/allure-results
+
+          if [ -d playwright-report ]; then
+            cp -a playwright-report reports/playwright-report
+          fi
+
+          if [ -d test-results ]; then
+            cp -a test-results reports/test-results
+          fi
+
+          if [ -d allure-results ]; then
+            cp -a allure-results reports/allure-results
+          fi
+
+      - name: Push reports to repository
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add reports
+
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+            exit 0
+          fi
+
+          git commit -m "Update test reports [skip ci]"
+          git push origin main
