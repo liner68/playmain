@@ -262,6 +262,7 @@ test("drag and drop",async({page})=>{
     const source = page.locator("//div[@id='drag-source']")
     const des= page.locator("//div[@id='drop-zone']")
     await source.dragTo(des)
+    //drag and drop
 })
 
 test("hover and tool tip", async({page})=>{
@@ -405,7 +406,7 @@ test("auth simulator4,blank id and password", async({page})=>{
     await page.getByTestId("auth-password").fill(" ")
     //login
     await page.getByRole("button",{name : "Login"}).click()
-    //
+    //invalid cred
     await expect(page.locator("//*[text()='Invalid credentials']")).toBeVisible()
 })
 
@@ -422,4 +423,22 @@ test("stale", async({page})=>{
         await rbutton.click()
     }
     await expect(page.locator("//p[@id='stale-target']")).toHaveText("Stale target instance #10")
+})
+
+test("date picker", async({page})=>{
+
+    await page.goto("https://www.sreenidhirajakrishnan.com/practice?fbclid=PAT01DUAVJIWtleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp7KAZfabzOWLi96ZFkmRw5lg6fv_gYD0cX_uKErD3z_BEKjfNLUVaad_HwqA_aem_GZu5Z8gyiObWr5vGpJmdQg#section-1");
+    // go to date section
+    await page.click("//span[normalize-space()='Date Picker']")
+    //date
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const year = now.getFullYear();
+    const expectedDate = `${year}-${month}-${day}`;
+
+    await page.getByTestId('date-input').fill(expectedDate)
+    //verify
+    await expect(page.locator(`//p[normalize-space()='Chosen date: ${expectedDate}']`)).toBeVisible()
+
 })
