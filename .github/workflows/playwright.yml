@@ -3,23 +3,11 @@ name: Playwright Tests
 on:
   push:
   pull_request:
-  workflow_dispatch:
-    inputs:
-      test_suite:
-        description: "Choose the Playwright tests to run"
-        required: true
-        default: smoke
-        type: choice
-        options:
-          - smoke
-          - all
 
 jobs:
-  test:
+  smoke-tests:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    env:
-      TEST_SUITE: ${{ github.event_name == 'workflow_dispatch' && inputs.test_suite || 'smoke' }}
     permissions:
       contents: write
 
@@ -34,20 +22,14 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
 
-      - name: Run Playwright tests
-        shell: bash
-        run: |
-          if [ "$TEST_SUITE" = "all" ]; then
-            npx playwright test tests/playmain.spec.js --project=chromium
-          else
-            npx playwright test tests/playmain.spec.js --grep "@smoke" --project=chromium
-          fi
+      - name: Run smoke tests
+        run: npx playwright test tests/playmain.spec.js --grep "@smoke" --project=chromium
 
       - name: Upload Playwright HTML report
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: playwright-html-report
+          name: smoke-playwright-html-report
           path: playwright-report
           if-no-files-found: warn
           retention-days: 7
@@ -56,7 +38,7 @@ jobs:
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: playwright-test-results
+          name: smoke-playwright-test-results
           path: test-results
           if-no-files-found: ignore
           retention-days: 7
@@ -65,7 +47,54 @@ jobs:
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: allure-results
+          name: smoke-allure-results
+          path: allure-results
+          if-no-files-found: warn
+          retention-days: 7
+
+  remaining-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Run non-smoke tests
+        run: npx playwright test tests/playmain.spec.js --grep-invert "@smoke" --project=chromium
+
+      - name: Upload Playwright HTML report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: remaining-playwright-html-report
+          path: playwright-report
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload Playwright test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: remaining-playwright-test-results
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload Allure results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: remaining-allure-results
           path: allure-results
           if-no-files-found: warn
           retention-days: 7
