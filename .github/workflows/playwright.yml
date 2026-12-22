@@ -3,11 +3,23 @@ name: Playwright Tests
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      test_suite:
+        description: "Choose the Playwright tests to run"
+        required: true
+        default: smoke
+        type: choice
+        options:
+          - smoke
+          - all
 
 jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      TEST_SUITE: ${{ github.event_name == 'workflow_dispatch' && inputs.test_suite || 'smoke' }}
     permissions:
       contents: write
 
@@ -23,7 +35,13 @@ jobs:
       - run: npx playwright install --with-deps chromium
 
       - name: Run Playwright tests
-        run: npx playwright test tests/playmain.spec.js --project=chromium
+        shell: bash
+        run: |
+          if [ "$TEST_SUITE" = "all" ]; then
+            npx playwright test tests/playmain.spec.js --project=chromium
+          else
+            npx playwright test tests/playmain.spec.js --grep "@smoke" --project=chromium
+          fi
 
       - name: Upload Playwright HTML report
         uses: actions/upload-artifact@v4

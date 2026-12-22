@@ -34,7 +34,7 @@ test("basic form", async({page})=>{
 
 })
 
-test("button", async({page})=>{
+test("button @smoke", async({page})=>{
 
     await page.goto("https://www.sreenidhirajakrishnan.com/practice?fbclid=PAT01DUAVJIWtleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp7KAZfabzOWLi96ZFkmRw5lg6fv_gYD0cX_uKErD3z_BEKjfNLUVaad_HwqA_aem_GZu5Z8gyiObWr5vGpJmdQg#section-1")
     //section 2
@@ -126,7 +126,7 @@ test("dropdowns", async({page})=>{
 
 })
 
-test("dynamic",async({page})=>{
+test("dynamic @smoke",async({page})=>{
 
     await page.goto("https://www.sreenidhirajakrishnan.com/practice?fbclid=PAT01DUAVJIWtleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp7KAZfabzOWLi96ZFkmRw5lg6fv_gYD0cX_uKErD3z_BEKjfNLUVaad_HwqA_aem_GZu5Z8gyiObWr5vGpJmdQg#section-1")
     // dynamic conte
@@ -188,7 +188,7 @@ test("confirm",async({page})=>{
     await expect(page.locator("//p[normalize-space()='Confirm result: OK']")).toHaveText("Confirm result: OK")
 })
 
-test("prompt",async({page})=>{
+test("prompt @smoke",async({page})=>{
 
     await page.goto("https://www.sreenidhirajakrishnan.com/practice?fbclid=PAT01DUAVJIWtleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp7KAZfabzOWLi96ZFkmRw5lg6fv_gYD0cX_uKErD3z_BEKjfNLUVaad_HwqA_aem_GZu5Z8gyiObWr5vGpJmdQg#section-1")
     //select alerts//to handle alert
@@ -243,7 +243,7 @@ test("iframes", async({page})=>{
     
 
 })
-test("shadow dom", async({page})=>{
+test("shadow dom @smoke", async({page})=>{
 
     await page.goto("https://www.sreenidhirajakrishnan.com/practice?fbclid=PAT01DUAVJIWtleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp7KAZfabzOWLi96ZFkmRw5lg6fv_gYD0cX_uKErD3z_BEKjfNLUVaad_HwqA_aem_GZu5Z8gyiObWr5vGpJmdQg#section-1")
     //sec 12
@@ -265,7 +265,7 @@ test("drag and drop",async({page})=>{
     //drag and drop
 })
 
-test("hover and tool tip", async({page})=>{
+test("hover and tool tip @smoke", async({page})=>{
 
     await page.goto("https://www.sreenidhirajakrishnan.com/practice?fbclid=PAT01DUAVJIWtleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp7KAZfabzOWLi96ZFkmRw5lg6fv_gYD0cX_uKErD3z_BEKjfNLUVaad_HwqA_aem_GZu5Z8gyiObWr5vGpJmdQg#section-1")
     //hover mr
@@ -275,7 +275,7 @@ test("hover and tool tip", async({page})=>{
 
 })
 
-test("file upload",async({page})=>{
+test("file upload @smoke",async({page})=>{
 
     await page.goto("https://www.sreenidhirajakrishnan.com/practice?fbclid=PAT01DUAVJIWtleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp7KAZfabzOWLi96ZFkmRw5lg6fv_gYD0cX_uKErD3z_BEKjfNLUVaad_HwqA_aem_GZu5Z8gyiObWr5vGpJmdQg#section-1")
     //file
@@ -406,7 +406,7 @@ test("auth simulator4,blank id and password", async({page})=>{
     await page.getByTestId("auth-password").fill(" ")
     //login
     await page.getByRole("button",{name : "Login"}).click()
-    //
+    //invalid cred
     await expect(page.locator("//*[text()='Invalid credentials']")).toBeVisible()
 })
 
@@ -423,4 +423,22 @@ test("stale", async({page})=>{
         await rbutton.click()
     }
     await expect(page.locator("//p[@id='stale-target']")).toHaveText("Stale target instance #10")
+})
+
+test("date picker", async({page})=>{
+
+    await page.goto("https://www.sreenidhirajakrishnan.com/practice?fbclid=PAT01DUAVJIWtleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp7KAZfabzOWLi96ZFkmRw5lg6fv_gYD0cX_uKErD3z_BEKjfNLUVaad_HwqA_aem_GZu5Z8gyiObWr5vGpJmdQg#section-1");
+    // go to date section
+    await page.click("//span[normalize-space()='Date Picker']")
+    //date
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const year = now.getFullYear();
+    const expectedDate = `${year}-${month}-${day}`;
+
+    await page.getByTestId('date-input').fill(expectedDate)
+    //verify
+    await expect(page.locator(`//p[normalize-space()='Chosen date: ${expectedDate}']`)).toBeVisible()
+
 })
