@@ -442,3 +442,93 @@ test("date picker", async({page})=>{
     await expect(page.locator(`//p[normalize-space()='Chosen date: ${expectedDate}']`)).toBeVisible()
 
 })
+
+test("resize", async ({ page, browserName }) => {
+    await page.goto("https://www.sreenidhirajakrishnan.com/practice#section-29");
+
+    const section = page.locator("#section-29");
+    await section.scrollIntoViewIfNeeded();
+
+    await expect(
+        page.getByRole("heading", {
+            name: "Section 29: Resizable Element",
+            exact: true
+        })
+    ).toBeVisible();
+
+    const resizableBox = page.getByTestId("resizable-box");
+    await expect(resizableBox).toBeVisible();
+
+    await resizableBox.scrollIntoViewIfNeeded();
+    const initialSize = await resizableBox.boundingBox();
+    if (!initialSize) {
+        throw new Error("Resizable box has no bounding box");
+    }
+
+    await resizableBox.evaluate((element) =>
+        new Promise((resolve) => {
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => resolve(true));
+            });
+        })
+    );
+    const stableInitialSize = await resizableBox.boundingBox();
+    if (!stableInitialSize) {
+        throw new Error("Resizable box has no bounding box after scrolling");
+    }
+
+    const handleX = stableInitialSize.x + stableInitialSize.width - 2;
+    const handleY = stableInitialSize.y + stableInitialSize.height - 2;
+    const targetX = handleX + 150;
+    const targetY = handleY + 120;
+    if (browserName === "chromium") {
+        const cdpSession = await page.context().newCDPSession(page);
+
+        await cdpSession.send("Input.dispatchMouseEvent", {
+            type: "mouseMoved",
+            x: handleX,
+            y: handleY
+        });
+        await cdpSession.send("Input.dispatchMouseEvent", {
+            type: "mousePressed",
+            x: handleX,
+            y: handleY,
+            button: "left",
+            buttons: 1,
+            clickCount: 1
+        });
+
+        for (let step = 1; step <= 20; step++) {
+            await cdpSession.send("Input.dispatchMouseEvent", {
+                type: "mouseMoved",
+                x: handleX + ((targetX - handleX) * step / 20),
+                y: handleY + ((targetY - handleY) * step / 20),
+                button: "left",
+                buttons: 1
+            });
+        }
+
+        await cdpSession.send("Input.dispatchMouseEvent", {
+            type: "mouseReleased",
+            x: targetX,
+            y: targetY,
+            button: "left",
+            buttons: 0,
+            clickCount: 1
+        });
+        await cdpSession.detach();
+    } else {
+        await page.mouse.move(handleX, handleY);
+        await page.mouse.down();
+        await page.mouse.move(targetX, targetY, { steps: 20 });
+        await page.mouse.up();
+    }
+
+    await expect.poll(async () => {
+        const resizedSize = await resizableBox.boundingBox();
+        return resizedSize
+            ? resizedSize.width > stableInitialSize.width &&
+              resizedSize.height > stableInitialSize.height
+            : false;
+    }, { timeout: 10000 }).toBe(true);
+})
