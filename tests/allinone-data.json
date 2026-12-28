@@ -1,0 +1,38 @@
+{
+  "basicForm": {
+    "text": "Alex",
+    "password": "Secret123",
+    "email": "alex@example.com",
+    "phone": "+91 9876543210",
+    "bio": "QA engineer"
+  },
+  "dropdown": {
+    "standard": "Green",
+    "multi": ["Java", "JavaScript"],
+    "custom": "Beta",
+    "dynamic": "Playwright"
+  },
+  "auth": {
+    "validUsername": "admin",
+    "validPassword": "admin123",
+    "invalidUsername": "wrong",
+    "invalidPassword": "wrong"
+  },
+  "dynamicList": {
+    "item": "Third item"
+  },
+  "keyboard": {
+    "text": "Automation"
+  },
+  "slider": {
+    "value": "75"
+  },
+  "date": {
+    "value": "2026-12-24"
+  },
+  "upload": {
+    "name": "practice-upload.txt",
+    "mimeType": "text/plain",
+    "buffer": "Playwright upload practice"
+  }
+}
