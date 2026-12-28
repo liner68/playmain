@@ -1,0 +1,47 @@
+name: All-in-One Smoke Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Run allinone smoke tests
+        run: npx playwright test tests/allinone.spec.js --grep "@smoke" --project=chromium
+
+      - name: Generate Allure report
+        if: always()
+        run: npx allure generate allure-results --clean -o allure-report
+
+      - name: Upload Playwright HTML report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allinone-smoke-playwright-report
+          path: playwright-report
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload Allure report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allinone-smoke-allure-report
+          path: allure-report
+          if-no-files-found: warn
+          retention-days: 7

@@ -14,7 +14,7 @@ test.describe('Automation Practice Playground - All 30 Sections', () => {
     });
 
     // Section 1: Verify basic form inputs, submission, and reset behavior.
-    test('Section 1 - basic form elements', async ({ page }) => {
+    test('Section 1 - basic form elements @smoke', async ({ page }) => {
         await expect(page.locator('#section-1')).toBeVisible();
         await page.getByLabel('Text input').fill(testData.basicForm.text);
         await page.getByLabel('Password input').fill(testData.basicForm.password);
@@ -64,7 +64,7 @@ test.describe('Automation Practice Playground - All 30 Sections', () => {
     });
 
     // Section 3: Verify select-all, individual checkboxes, radios, and reveal text.
-    test('Section 3 - checkbox and radio controls', async ({ page }) => {
+    test('Section 3 - checkbox and radio controls @smoke', async ({ page }) => {
         await page.getByLabel('Select all checkboxes').check();
         await expect(page.getByLabel('Checkbox A')).toBeChecked();
         await expect(page.getByLabel('Checkbox B')).toBeChecked();
@@ -128,7 +128,7 @@ test.describe('Automation Practice Playground - All 30 Sections', () => {
     });
 
     // Section 6: Verify disappearance, text replacement, counter, and injected content.
-    test('Section 6 - dynamic content', async ({ page }) => {
+    test('Section 6 - dynamic content @smoke', async ({ page }) => {
         await page.getByTestId('disappear-btn').evaluate(element => element.click());
         await expect(page.getByTestId('disappear-btn')).toBeHidden();
 
@@ -181,7 +181,7 @@ test.describe('Automation Practice Playground - All 30 Sections', () => {
     });
 
     // Section 9: Verify alert, confirm, and prompt dialog handling.
-    test('Section 9 - JavaScript alerts', async ({ page }) => {
+    test('Section 9 - JavaScript alerts @smoke', async ({ page }) => {
         page.once('dialog', dialog => dialog.accept());
         await page.getByTestId('alert-btn').evaluate(element => element.click());
         await expect(page.getByTestId('alert-result')).toContainText(
@@ -210,7 +210,7 @@ test.describe('Automation Practice Playground - All 30 Sections', () => {
     });
 
     // Section 11: Verify form interaction inside an iframe.
-    test('Section 11 - iframe', async ({ page }) => {
+    test('Section 11 - iframe @smoke', async ({ page }) => {
         const iframe = page.frameLocator('[data-testid="practice-iframe"]');
         await expect(iframe.getByText('Inside iframe', { exact: true })).toBeVisible();
         await iframe.getByRole('button', { name: 'Submit', exact: true }).click();
@@ -245,7 +245,7 @@ test.describe('Automation Practice Playground - All 30 Sections', () => {
     });
 
     // Section 14: Verify hover menu reveals submenu items.
-    test('Section 14 - hover menu', async ({ page }) => {
+    test('Section 14 - hover menu @smoke', async ({ page }) => {
         await page.getByRole('button', { name: 'Hover menu trigger' }).hover();
         await expect(page.getByTestId('hover-submenu')).toBeVisible();
         await expect(page.getByTestId('submenu-item-1')).toBeVisible();
@@ -275,7 +275,7 @@ test.describe('Automation Practice Playground - All 30 Sections', () => {
     });
 
     // Section 17: Verify the practice text file download.
-    test('Section 17 - file download', async ({ page }) => {
+    test('Section 17 - file download @smoke', async ({ page }) => {
         const downloadPromise = page.waitForEvent('download');
         await page.getByRole('button', { name: 'Download file' }).click();
         const download = await downloadPromise;
@@ -318,7 +318,7 @@ test.describe('Automation Practice Playground - All 30 Sections', () => {
     });
 
     // Section 21: Verify valid and invalid authentication simulation.
-    test('Section 21 - authentication simulation', async ({ page }) => {
+    test('Section 21 - authentication simulation @smoke', async ({ page }) => {
         await page.getByLabel('Auth username').fill(testData.auth.validUsername);
         await page.getByLabel('Auth password').fill(testData.auth.validPassword);
         await page.getByRole('button', { name: 'Login', exact: true }).click();
@@ -374,7 +374,7 @@ test.describe('Automation Practice Playground - All 30 Sections', () => {
     });
 
     // Section 26: Verify keyboard input and arrow counter actions.
-    test('Section 26 - keyboard actions', async ({ page }) => {
+    test('Section 26 - keyboard actions @smoke', async ({ page }) => {
         await page.getByLabel('Keyboard input').pressSequentially(testData.keyboard.text);
         await expect(page.getByTestId('keyboard-result')).toContainText(
             /Last key: [a-z]/
